@@ -2,434 +2,213 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ba31f1a6-5424-42aa-b933-47b405338613
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e9205100-a0b1-4880-a541-050eb36d4bff
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101116">
+  <meta name="theme-color" content="#080d18">
   <meta name="description" content="Gautam Jha shares stock market education and financial awareness.">
-  <title>Gautam Jha | Stock Market Education</title>
+  <title>Gautam Jha | Market Learning</title>
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1509771084452772');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1509771084452772&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1509771084452772');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1509771084452772&ev=PageView&noscript=1"
+  alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+
   <style>
     :root {
       color-scheme: dark;
-      --bg: #101116;
-      --panel: #f7f6f1;
-      --ink: #20232a;
-      --muted: #697078;
-      --lime: #c9ed72;
-      --green: #247b57;
-      --line: rgba(32, 35, 42, .12);
+      --bg: #080d18;
+      --surface: #101a2b;
+      --surface-2: #142238;
+      --text: #f4f7fc;
+      --muted: #9aa9bf;
+      --blue: #4da3ff;
+      --cyan: #5de0d2;
+      --line: rgba(190, 211, 241, .13);
     }
-
     * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      color: var(--ink);
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center; padding: 22px 14px;
+      color: var(--text);
       background:
-        radial-gradient(ellipse at 8% 7%, rgba(99, 115, 65, .2), transparent 36%),
-        radial-gradient(ellipse at 95% 94%, rgba(201, 237, 114, .1), transparent 35%),
+        radial-gradient(ellipse at 12% 5%, rgba(36, 111, 205, .23), transparent 34%),
+        radial-gradient(ellipse at 92% 95%, rgba(30, 193, 180, .13), transparent 32%),
         var(--bg);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    .page {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: max(14px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    .shell { width: min(100%, 470px); }
+    .topline {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 4px 13px; color: #9aabc2; font-size: 10px;
+      letter-spacing: .16em; text-transform: uppercase; font-weight: 800;
     }
-
+    .live { display: inline-flex; align-items: center; gap: 7px; letter-spacing: .08em; }
+    .live:before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 12px rgba(93,224,210,.8);
+    }
     .card {
-      width: min(100%, 430px);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 24px;
-      background: var(--panel);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+      overflow: hidden; border: 1px solid rgba(173, 204, 245, .18);
+      border-radius: 28px; background: linear-gradient(160deg, rgba(19,32,52,.98), rgba(10,17,30,.99));
+      box-shadow: 0 28px 90px rgba(0,0,0,.48);
     }
-
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 22px 21px 20px;
-      color: #fff;
+      position: relative; overflow: hidden; padding: 27px 25px 25px;
       background:
-        radial-gradient(circle at 100% 0%, rgba(201, 237, 114, .16), transparent 44%),
-        linear-gradient(145deg, #292b25, #151619 72%);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -75px;
-      bottom: -115px;
-      width: 190px;
-      height: 190px;
-      border: 1px solid rgba(201, 237, 114, .2);
-      border-radius: 50%;
-      box-shadow: 0 0 0 17px rgba(201, 237, 114, .04), 0 0 0 36px rgba(201, 237, 114, .025);
-      pointer-events: none;
-    }
-
-    .brand {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .logo {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex: 0 0 72px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 3px solid var(--lime);
-      border-radius: 50%;
-      background: #30372a;
-      color: var(--lime);
-      font-size: 21px;
-      font-weight: 900;
-      box-shadow: 0 0 22px rgba(201, 237, 114, .22);
-    }
-
-    .logo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .logo.fallback::after { content: "GJ"; }
-
-    .eyebrow {
-      margin: 0 0 5px;
-      color: var(--lime);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: #fff;
-      font-size: clamp(29px, 7vw, 37px);
-      font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -.04em;
-    }
-
-    .hero-sub {
-      position: relative;
-      z-index: 1;
-      margin: 12px 0 0;
-      color: #d8dbd1;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .content { padding: 18px 20px 16px; }
-
-    .headline {
-      margin: 0 0 6px;
-      color: var(--ink);
-      font-size: clamp(17px, 4.8vw, 21px);
-      font-weight: 850;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    .description {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.65;
-      text-align: center;
-    }
-
-    .topics {
-      display: grid;
-      gap: 7px;
-      margin: 0 0 15px;
-    }
-
-    .topic {
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 9px;
+        linear-gradient(125deg, rgba(50,126,213,.24), transparent 55%),
+        linear-gradient(145deg, #172b46, #101a2b 72%);
       border-bottom: 1px solid var(--line);
     }
-
-    .topic:last-child { border-bottom: 0; }
-
+    .hero:before, .hero:after {
+      content: ""; position: absolute; border: 1px solid rgba(93,224,210,.16);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero:before { width: 230px; height: 230px; right: -105px; top: -145px; box-shadow: 0 0 0 22px rgba(93,224,210,.025), 0 0 0 48px rgba(93,224,210,.02); }
+    .hero:after { width: 150px; height: 150px; right: -76px; bottom: -112px; }
+    .brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 15px; }
+    .avatar {
+      width: 76px; height: 76px; flex: 0 0 76px; overflow: hidden;
+      display: grid; place-items: center; border-radius: 22px;
+      border: 1px solid rgba(93,224,210,.65); background: #203b59;
+      color: #a9fff2; font-size: 22px; font-weight: 900;
+      box-shadow: 0 8px 26px rgba(0,0,0,.25);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .eyebrow { margin: 0 0 6px; color: var(--cyan); font-size: 10px; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 7vw, 39px); line-height: 1; letter-spacing: -.045em; font-weight: 900; }
+    .hero-sub { position: relative; z-index: 1; margin: 18px 0 0; color: #c2d0e3; font-size: 12px; line-height: 1.55; }
+    .hero-sub span { color: var(--cyan); padding: 0 5px; }
+    .content { padding: 25px 23px 22px; }
+    .section-tag { margin: 0 0 9px; color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; text-align: center; }
+    h2 { margin: 0 auto 9px; max-width: 340px; text-align: center; font-size: clamp(21px, 5vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
+    .intro { margin: 0 auto 21px; max-width: 350px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .topics { display: grid; gap: 10px; margin-bottom: 21px; }
+    .topic {
+      display: flex; align-items: center; gap: 13px; min-height: 66px;
+      padding: 11px 13px; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(110deg, rgba(25,43,67,.85), rgba(17,29,47,.7));
+    }
     .topic-number {
-      width: 27px;
-      height: 27px;
-      flex: 0 0 27px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      background: #e9eddf;
-      color: #50702d;
-      font-size: 10px;
-      font-weight: 900;
+      width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center;
+      border-radius: 12px; color: #9ceee5; background: rgba(64,184,177,.12);
+      border: 1px solid rgba(93,224,210,.2); font-size: 11px; font-weight: 900;
     }
-
-    .topic-text strong {
-      display: block;
-      color: var(--ink);
-      font-size: 12px;
-      line-height: 1.35;
-    }
-
-    .topic-text small {
-      display: block;
-      margin-top: 1px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.4;
-    }
-
+    .topic strong { display: block; color: #f1f6ff; font-size: 12px; line-height: 1.4; }
+    .topic small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.45; }
     .cta {
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 10px;
-      border: 1px solid #8bb349;
-      border-radius: 12px;
-      background: linear-gradient(105deg, #d9f28d, #b7dc67);
-      color: #19221a;
-      font-family: inherit;
-      font-size: clamp(11px, 3.4vw, 14px);
-      font-weight: 900;
-      line-height: 1.35;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 7px 22px rgba(113, 153, 58, .18);
+      min-height: 57px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 16px; border: 1px solid rgba(126,239,224,.6); border-radius: 15px;
+      background: linear-gradient(105deg, #62e2d2, #5aa8ff); color: #071522;
+      font: inherit; font-size: 13px; line-height: 1.3; font-weight: 950;
+      letter-spacing: .045em; text-align: center; text-decoration: none;
+      box-shadow: 0 10px 28px rgba(57,167,201,.2); transition: transform .18s ease, filter .18s ease;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
-
-    .cta:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid #247b57;
-      outline-offset: 3px;
-    }
-
-    .cta svg {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-      fill: currentColor;
-    }
-
-    .cta-note,
-    .countdown {
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .cta-note { margin: 8px 0 0; }
+    .cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .cta:focus-visible, summary:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .telegram-icon { width: 19px; height: 19px; fill: currentColor; flex: 0 0 19px; }
+    .cta-note, .countdown { color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
+    .cta-note { margin: 10px 0 0; }
     .countdown { margin: 5px 0 0; }
-    .countdown strong { color: #4c702c; font-size: 12px; }
-
+    .countdown strong { color: var(--cyan); font-size: 12px; }
     .disclaimer {
-      margin: 13px 0 0;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      color: #536069;
-      font-size: 10px;
-      line-height: 1.6;
-      text-align: center;
+      margin: 19px 0 0; padding: 14px 12px; border: 1px solid var(--line);
+      border-radius: 13px; background: rgba(7,13,23,.48);
+      color: #9eacc0; font-size: 10px; line-height: 1.65; text-align: center;
     }
-
-    .disclaimer strong { color: var(--ink); }
-
-    .legal { margin-top: 8px; border-top: 1px solid var(--line); }
+    .disclaimer strong { color: #e7eef8; }
+    .legal { margin-top: 13px; border-top: 1px solid var(--line); }
     .legal details { border-bottom: 1px solid var(--line); }
-
-    .legal summary {
-      padding: 8px 2px;
-      color: #405144;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 750;
-      list-style-position: inside;
+    .legal summary { padding: 12px 3px; color: #c4d4e9; cursor: pointer; font-size: 11px; font-weight: 750; }
+    .legal p { margin: 0; padding: 0 4px 13px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .footer { margin: 14px 0 0; text-align: center; color: #64758d; font-size: 9px; letter-spacing: .08em; }
+    @media (max-width: 360px) {
+      body { padding: 12px 9px; }
+      .hero { padding: 21px 17px; }
+      .content { padding: 20px 16px; }
+      .avatar { width: 64px; height: 64px; flex-basis: 64px; border-radius: 18px; }
+      h1 { font-size: 29px; }
     }
-
-    .legal p {
-      margin: 0;
-      padding: 0 4px 10px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.6;
-    }
-
-    @media (max-height: 700px) {
-      .hero { padding: 14px 16px 13px; }
-      .logo { width: 60px; height: 60px; flex-basis: 60px; }
-      h1 { font-size: 26px; }
-      .hero-sub { margin-top: 7px; }
-      .content { padding: 11px 15px 9px; }
-      .description { margin-bottom: 7px; font-size: 11px; }
-      .topics { gap: 4px; margin-bottom: 9px; }
-      .topic { min-height: 33px; padding: 4px 7px; }
-      .topic-number { width: 25px; height: 25px; flex-basis: 25px; }
-      .cta { min-height: 47px; }
-      .disclaimer { margin-top: 9px; padding-top: 7px; }
-      .legal { margin-top: 5px; }
-      .legal summary { padding: 6px 2px; }
-    }
-
-    @media (max-width: 350px) {
-      .brand { gap: 10px; }
-      h1 { font-size: 24px; }
-      .logo { width: 58px; height: 58px; flex-basis: 58px; }
-      .content { padding-right: 15px; padding-left: 15px; }
-    }
+    @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
   </style>
 </head>
-
 <body>
-  <main class="page">
+  <main class="shell">
+    <div class="topline"><span>Learning hub</span><span class="live">Educational content</span></div>
     <article class="card">
       <header class="hero">
         <div class="brand">
-          <div class="logo" aria-label="Gautam Jha logo">
-            <img
-              src="https://github.com/manishbhai8329-hue/GAUTAMMAGE/releases/download/tl/gautam.jpg"
-              alt="Gautam Jha"
-              onerror="this.remove();this.parentElement.classList.add('fallback')"
-            >
+          <div class="avatar" aria-label="Gautam Jha logo">
+            <img src="https://github.com/manishbhai8329-hue/GAUTAMMAGE/releases/download/tl/gautam.jpg"
+                 alt="Gautam Jha" onerror="this.remove();this.parentElement.textContent='GJ'">
           </div>
-
           <div>
-            <p class="eyebrow">Stock Market Education</p>
+            <p class="eyebrow">Stock market education</p>
             <h1>Gautam Jha</h1>
           </div>
         </div>
-
-        <p class="hero-sub">Market Learning • Financial Awareness</p>
+        <p class="hero-sub">Market Learning <span>•</span> Financial Awareness <span>•</span> Learn at Your Pace</p>
       </header>
 
       <section class="content" aria-label="Educational topics">
-        <h2 class="headline">Build your market knowledge step by step.</h2>
-        <p class="description">
-          Explore stock market basics, chart concepts, and financial awareness through educational content.
-        </p>
+        <p class="section-tag">Your learning journey starts here</p>
+        <h2>Understand the market. Build your knowledge.</h2>
+        <p class="intro">Explore stock market basics, chart concepts, and financial awareness through simple educational content.</p>
 
         <div class="topics">
           <div class="topic">
             <span class="topic-number" aria-hidden="true">01</span>
-            <div class="topic-text">
-              <strong>Stock Market Basics</strong>
-              <small>Foundational concepts for learners</small>
-            </div>
+            <div><strong>Stock Market Basics</strong><small>Build a foundation with essential market concepts</small></div>
           </div>
-
           <div class="topic">
             <span class="topic-number" aria-hidden="true">02</span>
-            <div class="topic-text">
-              <strong>Chart Reading Concepts</strong>
-              <small>Learn how to understand chart information</small>
-            </div>
+            <div><strong>Chart Reading Concepts</strong><small>Learn how to understand and read chart information</small></div>
           </div>
-
           <div class="topic">
             <span class="topic-number" aria-hidden="true">03</span>
-            <div class="topic-text">
-              <strong>Financial Risk Awareness</strong>
-              <small>Understand risk before making decisions</small>
-            </div>
+            <div><strong>Financial Risk Awareness</strong><small>Understand risk before making financial decisions</small></div>
           </div>
         </div>
 
-        <a
-          class="cta"
-          id="joinButton"
-          href="https://t.me/+HchdhfYoJbY2MDI1"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Join the free Gautam Jha Telegram channel"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.7 3.4L2.9 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.9 3.6c.9.5 1.5.2 1.7-.9l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5zM9.4 13.4l10-6.3c.5-.3.9-.1.5.3l-8.2 7.4-.3 3.2z"/>
-          </svg>
+        <a class="cta" id="joinButton" href="https://t.me/+HchdhfYoJbY2MDI1"
+           target="_blank" rel="noopener noreferrer" aria-label="Join the free Gautam Jha Telegram channel">
+          <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4L2.9 10.7c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.9 3.6c.9.5 1.5.2 1.7-.9l3.2-15.1c.3-1.3-.5-1.9-1.4-1.5zM9.4 13.4l10-6.3c.5-.3.9-.1.5.3l-8.2 7.4-.3 3.2z"/></svg>
           JOIN FREE TELEGRAM CHANNEL
         </a>
+        <p class="cta-note">Tap the button to visit the Telegram channel. Joining is your choice.</p>
+        <p class="countdown" id="countdown" aria-live="polite">Opening Telegram automatically in <strong>5</strong> seconds</p>
 
-        <p class="cta-note">Tap to open the Telegram channel. Joining is your choice.</p>
-        <p class="countdown" id="countdown" aria-live="polite">
-          Opening Telegram automatically in <strong>5</strong> seconds
-        </p>
-
-        <p class="disclaimer">
-          <strong>Disclaimer:</strong> Educational content only; not investment advice or a buy/sell recommendation. Stock market activity involves risk, including possible loss of capital. No returns are guaranteed.
-        </p>
+        <p class="disclaimer"><strong>Disclaimer:</strong> Educational content only; not investment advice or a buy/sell recommendation. Stock market activity involves risk, including possible loss of capital. No returns are guaranteed.</p>
 
         <div class="legal" aria-label="Legal information">
           <details>
             <summary>Privacy Policy</summary>
-            <p>
-              This page does not ask you to submit personal details. Meta Pixel may process browser or interaction data, including page views and CTA clicks, under Meta’s terms and privacy practices. If you open Telegram, Telegram’s own privacy policy and terms apply.
-            </p>
+            <p>This page does not ask you to submit personal details. Meta Pixel may process browser or interaction data, including page views and CTA clicks, under Meta’s terms and privacy practices. If you open Telegram, Telegram’s own privacy policy and terms apply.</p>
           </details>
-
           <details>
             <summary>Terms of Use</summary>
-            <p>
-              Content is for general learning and financial awareness. It is not personalized financial, investment, tax, or legal advice. You are responsible for your own decisions. No outcome or return is guaranteed.
-            </p>
+            <p>Content is for general learning and financial awareness. It is not personalized financial, investment, tax, or legal advice. You are responsible for your own decisions. No outcome or return is guaranteed.</p>
           </details>
-
           <details>
             <summary>Disclaimer</summary>
-            <p>
-              Educational examples are not recommendations to buy or sell securities. Past performance does not predict future results. Please understand the risks before making financial decisions.
-            </p>
+            <p>Educational examples are not recommendations to buy or sell securities. Past performance does not predict future results. Please understand the risks before making financial decisions.</p>
           </details>
         </div>
       </section>
     </article>
+    <p class="footer">GAUTAM JHA · MARKET EDUCATION</p>
   </main>
 
   <script>
@@ -439,26 +218,18 @@ src="https://www.facebook.com/tr?id=1509771084452772&ev=PageView&noscript=1"
       const joinButton = document.getElementById("joinButton");
       let secondsLeft = 5;
 
-      // Timer keeps running after CTA click.
       const timer = window.setInterval(function () {
         secondsLeft -= 1;
-
         if (secondsLeft > 0) {
           countdownElement.innerHTML =
-            "Opening Telegram automatically in <strong>" +
-            secondsLeft +
-            "</strong> seconds";
+            "Opening Telegram automatically in <strong>" + secondsLeft + "</strong> seconds";
           return;
         }
-
         window.clearInterval(timer);
         countdownElement.textContent = "Opening Telegram…";
-
-        // Auto redirect: no Meta event is fired here.
         window.location.replace(telegramUrl);
       }, 1000);
 
-      // Subscribe event fires only when the CTA is clicked.
       joinButton.addEventListener("click", function () {
         if (typeof window.fbq === "function") {
           window.fbq("track", "Subscribe");
@@ -467,5 +238,4 @@ src="https://www.facebook.com/tr?id=1509771084452772&ev=PageView&noscript=1"
     })();
   </script>
 </body>
-</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="e9205100-a0b1-4880-a541-050eb36d4bff" data-app-host="app.netlify.com" data-account-tier="free"></script>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ba31f1a6-5424-42aa-b933-47b405338613" data-app-host="app.netlify.com" data-account-tier="free"></script>
+</html>
